@@ -1,0 +1,154 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Algo>
+    <description texte="Tri par selection et recherche dichotomique d'une note - TP CN3 GitHub" courant="AFFICHER &quot;Fin de la recherche.&quot;" />
+    <extension extnom="inactif" />
+    <fonction fctcode="" fctetat="inactif" />
+    <F2 F2para="" F2etat="inactif" F2defaut="" F2lignes="" />
+    <repere repetat="inactif" repcode="-10#10#-10#10#2#2" />
+    <param epaisseurLigne="2" arrondiAuto="vrai" nbDecimales="8" totalAffichages="1000" epaisseurPoint="2" maxBoucle="500000" />
+    <item code="200#declarationfonctions" algoitem="FONCTIONS_UTILISEES" />
+    <item code="100#declarationsvariables" algoitem="VARIABLES">
+        <item code="1#NOMBRE#n" algoitem="n EST_DU_TYPE NOMBRE" />
+        <item code="1#NOMBRE#i" algoitem="i EST_DU_TYPE NOMBRE" />
+        <item code="1#NOMBRE#j" algoitem="j EST_DU_TYPE NOMBRE" />
+        <item code="1#NOMBRE#indice_min" algoitem="indice_min EST_DU_TYPE NOMBRE" />
+        <item code="1#NOMBRE#tmp" algoitem="tmp EST_DU_TYPE NOMBRE" />
+        <item code="1#NOMBRE#note_saisie" algoitem="note_saisie EST_DU_TYPE NOMBRE" />
+        <item code="1#NOMBRE#cible" algoitem="cible EST_DU_TYPE NOMBRE" />
+        <item code="1#NOMBRE#gauche" algoitem="gauche EST_DU_TYPE NOMBRE" />
+        <item code="1#NOMBRE#droite" algoitem="droite EST_DU_TYPE NOMBRE" />
+        <item code="1#NOMBRE#milieu" algoitem="milieu EST_DU_TYPE NOMBRE" />
+        <item code="1#NOMBRE#trouve" algoitem="trouve EST_DU_TYPE NOMBRE" />
+        <item code="1#NOMBRE#pos" algoitem="pos EST_DU_TYPE NOMBRE" />
+        <item code="1#NOMBRE#nb_iter" algoitem="nb_iter EST_DU_TYPE NOMBRE" />
+        <item code="1#NOMBRE#p" algoitem="p EST_DU_TYPE NOMBRE" />
+        <item code="1#NOMBRE#borne_max" algoitem="borne_max EST_DU_TYPE NOMBRE" />
+        <item code="1#LISTE#notes" algoitem="notes EST_DU_TYPE LISTE" />
+    </item>
+    <item code="101#debutalgo" algoitem="DEBUT_ALGORITHME">
+        <item code="19#Projet : algobox-analyse-notes - Mathis Arilant (2A)" algoitem="//Projet : algobox-analyse-notes - Mathis Arilant (2A)" />
+        <item code="19#Recherche dichotomique en O(log n) sur une liste triee par selection" algoitem="//Recherche dichotomique en O(log n) sur une liste triee par selection" />
+        <item code="4#=== RECHERCHE DICHOTOMIQUE D UNE NOTE ===#1" algoitem="AFFICHER &quot;=== RECHERCHE DICHOTOMIQUE D UNE NOTE ===&quot;" />
+        <item code="4#Combien de notes (1 a 100) ?#1" algoitem="AFFICHER &quot;Combien de notes (1 a 100) ?&quot;" />
+        <item code="2#n#pasliste" algoitem="LIRE n" />
+        <item code="15#n&lt;1 OU n&gt;100 OU n!=floor(n)" algoitem="TANT_QUE (n&lt;1 OU n&gt;100 OU n!=floor(n)) FAIRE">
+            <item code="16#debuttantque" algoitem="DEBUT_TANT_QUE" />
+            <item code="4#Erreur : entrez un entier entre 1 et 100.#1" algoitem="AFFICHER &quot;Erreur : entrez un entier entre 1 et 100.&quot;" />
+            <item code="2#n#pasliste" algoitem="LIRE n" />
+            <item code="17#fintantque" algoitem="FIN_TANT_QUE" />
+        </item>
+        <item code="12#i#1#n" algoitem="POUR i ALLANT_DE 1 A n">
+            <item code="13#debutpour" algoitem="DEBUT_POUR" />
+            <item code="4#Note numero #0" algoitem="AFFICHER &quot;Note numero &quot;" />
+            <item code="3#i#0#pasliste" algoitem="AFFICHER i" />
+            <item code="4# (0 a 20) :#1" algoitem="AFFICHER &quot; (0 a 20) :&quot;" />
+            <item code="2#note_saisie#pasliste" algoitem="LIRE note_saisie" />
+            <item code="15#note_saisie&lt;0 OU note_saisie&gt;20" algoitem="TANT_QUE (note_saisie&lt;0 OU note_saisie&gt;20) FAIRE">
+                <item code="16#debuttantque" algoitem="DEBUT_TANT_QUE" />
+                <item code="4#Erreur : note invalide (0 a 20).#1" algoitem="AFFICHER &quot;Erreur : note invalide (0 a 20).&quot;" />
+                <item code="2#note_saisie#pasliste" algoitem="LIRE note_saisie" />
+                <item code="17#fintantque" algoitem="FIN_TANT_QUE" />
+            </item>
+            <item code="5#notes#note_saisie#i" algoitem="notes[i] PREND_LA_VALEUR note_saisie" />
+            <item code="14#finpour" algoitem="FIN_POUR" />
+        </item>
+        <item code="19#Tri par selection prealable (precondition de la dichotomie)" algoitem="//Tri par selection prealable (precondition de la dichotomie)" />
+        <item code="12#i#1#n-1" algoitem="POUR i ALLANT_DE 1 A n-1">
+            <item code="13#debutpour" algoitem="DEBUT_POUR" />
+            <item code="5#indice_min#i#pasliste" algoitem="indice_min PREND_LA_VALEUR i" />
+            <item code="12#j#i+1#n" algoitem="POUR j ALLANT_DE i+1 A n">
+                <item code="13#debutpour" algoitem="DEBUT_POUR" />
+                <item code="6#notes[j]&lt;notes[indice_min]" algoitem="SI (notes[j]&lt;notes[indice_min]) ALORS">
+                    <item code="7#debutsi" algoitem="DEBUT_SI" />
+                    <item code="5#indice_min#j#pasliste" algoitem="indice_min PREND_LA_VALEUR j" />
+                    <item code="8#finsi" algoitem="FIN_SI" />
+                </item>
+                <item code="14#finpour" algoitem="FIN_POUR" />
+            </item>
+            <item code="6#indice_min!=i" algoitem="SI (indice_min!=i) ALORS">
+                <item code="7#debutsi" algoitem="DEBUT_SI" />
+                <item code="5#tmp#notes[i]#pasliste" algoitem="tmp PREND_LA_VALEUR notes[i]" />
+                <item code="5#notes#notes[indice_min]#i" algoitem="notes[i] PREND_LA_VALEUR notes[indice_min]" />
+                <item code="5#notes#tmp#indice_min" algoitem="notes[indice_min] PREND_LA_VALEUR tmp" />
+                <item code="8#finsi" algoitem="FIN_SI" />
+            </item>
+            <item code="14#finpour" algoitem="FIN_POUR" />
+        </item>
+        <item code="4# #1" algoitem="AFFICHER &quot; &quot;" />
+        <item code="4#Liste triee :#1" algoitem="AFFICHER &quot;Liste triee :&quot;" />
+        <item code="12#i#1#n" algoitem="POUR i ALLANT_DE 1 A n">
+            <item code="13#debutpour" algoitem="DEBUT_POUR" />
+            <item code="3#notes#0#i" algoitem="AFFICHER notes[i]" />
+            <item code="4# #0" algoitem="AFFICHER &quot; &quot;" />
+            <item code="14#finpour" algoitem="FIN_POUR" />
+        </item>
+        <item code="4# #1" algoitem="AFFICHER &quot; &quot;" />
+        <item code="4#Quelle note recherchez-vous (0 a 20) ?#1" algoitem="AFFICHER &quot;Quelle note recherchez-vous (0 a 20) ?&quot;" />
+        <item code="2#cible#pasliste" algoitem="LIRE cible" />
+        <item code="15#cible&lt;0 OU cible&gt;20" algoitem="TANT_QUE (cible&lt;0 OU cible&gt;20) FAIRE">
+            <item code="16#debuttantque" algoitem="DEBUT_TANT_QUE" />
+            <item code="4#Erreur : entrez une note entre 0 et 20.#1" algoitem="AFFICHER &quot;Erreur : entrez une note entre 0 et 20.&quot;" />
+            <item code="2#cible#pasliste" algoitem="LIRE cible" />
+            <item code="17#fintantque" algoitem="FIN_TANT_QUE" />
+        </item>
+        <item code="19#Boucle dichotomique : reduction de l intervalle de moitie a chaque etape" algoitem="//Boucle dichotomique : reduction de l intervalle de moitie a chaque etape" />
+        <item code="5#gauche#1#pasliste" algoitem="gauche PREND_LA_VALEUR 1" />
+        <item code="5#droite#n#pasliste" algoitem="droite PREND_LA_VALEUR n" />
+        <item code="5#trouve#0#pasliste" algoitem="trouve PREND_LA_VALEUR 0" />
+        <item code="5#pos#-1#pasliste" algoitem="pos PREND_LA_VALEUR -1" />
+        <item code="5#nb_iter#0#pasliste" algoitem="nb_iter PREND_LA_VALEUR 0" />
+        <item code="15#gauche&lt;=droite ET trouve==0" algoitem="TANT_QUE (gauche&lt;=droite ET trouve==0) FAIRE">
+            <item code="16#debuttantque" algoitem="DEBUT_TANT_QUE" />
+            <item code="5#nb_iter#nb_iter+1#pasliste" algoitem="nb_iter PREND_LA_VALEUR nb_iter+1" />
+            <item code="5#milieu#floor((gauche+droite)/2)#pasliste" algoitem="milieu PREND_LA_VALEUR floor((gauche+droite)/2)" />
+            <item code="6#notes[milieu]==cible" algoitem="SI (notes[milieu]==cible) ALORS">
+                <item code="7#debutsi" algoitem="DEBUT_SI" />
+                <item code="5#trouve#1#pasliste" algoitem="trouve PREND_LA_VALEUR 1" />
+                <item code="5#pos#milieu#pasliste" algoitem="pos PREND_LA_VALEUR milieu" />
+                <item code="8#finsi" algoitem="FIN_SI" />
+                <item code="9#sinon" algoitem="SINON">
+                    <item code="10#debutsinon" algoitem="DEBUT_SINON" />
+                    <item code="6#notes[milieu]&lt;cible" algoitem="SI (notes[milieu]&lt;cible) ALORS">
+                        <item code="7#debutsi" algoitem="DEBUT_SI" />
+                        <item code="5#gauche#milieu+1#pasliste" algoitem="gauche PREND_LA_VALEUR milieu+1" />
+                        <item code="8#finsi" algoitem="FIN_SI" />
+                        <item code="9#sinon" algoitem="SINON">
+                            <item code="10#debutsinon" algoitem="DEBUT_SINON" />
+                            <item code="5#droite#milieu-1#pasliste" algoitem="droite PREND_LA_VALEUR milieu-1" />
+                            <item code="11#finsinon" algoitem="FIN_SINON" />
+                        </item>
+                    </item>
+                    <item code="11#finsinon" algoitem="FIN_SINON" />
+                </item>
+            </item>
+            <item code="17#fintantque" algoitem="FIN_TANT_QUE" />
+        </item>
+        <item code="19#Calcul de la borne theorique floor(log2(n)) + 1 sans fonction log2" algoitem="//Calcul de la borne theorique floor(log2(n)) + 1 sans fonction log2" />
+        <item code="5#p#1#pasliste" algoitem="p PREND_LA_VALEUR 1" />
+        <item code="5#borne_max#0#pasliste" algoitem="borne_max PREND_LA_VALEUR 0" />
+        <item code="15#p&lt;=n" algoitem="TANT_QUE (p&lt;=n) FAIRE">
+            <item code="16#debuttantque" algoitem="DEBUT_TANT_QUE" />
+            <item code="5#p#p*2#pasliste" algoitem="p PREND_LA_VALEUR p*2" />
+            <item code="5#borne_max#borne_max+1#pasliste" algoitem="borne_max PREND_LA_VALEUR borne_max+1" />
+            <item code="17#fintantque" algoitem="FIN_TANT_QUE" />
+        </item>
+        <item code="4# #1" algoitem="AFFICHER &quot; &quot;" />
+        <item code="6#trouve==1" algoitem="SI (trouve==1) ALORS">
+            <item code="7#debutsi" algoitem="DEBUT_SI" />
+            <item code="4#Note trouvee a la position (1 a n) : #0" algoitem="AFFICHER &quot;Note trouvee a la position (1 a n) : &quot;" />
+            <item code="3#pos#1#pasliste" algoitem="AFFICHER pos" />
+            <item code="8#finsi" algoitem="FIN_SI" />
+            <item code="9#sinon" algoitem="SINON">
+                <item code="10#debutsinon" algoitem="DEBUT_SINON" />
+                <item code="4#Note absente de la liste.#1" algoitem="AFFICHER &quot;Note absente de la liste.&quot;" />
+                <item code="11#finsinon" algoitem="FIN_SINON" />
+            </item>
+        </item>
+        <item code="4#Nombre d iterations effectuees : #0" algoitem="AFFICHER &quot;Nombre d iterations effectuees : &quot;" />
+        <item code="3#nb_iter#1#pasliste" algoitem="AFFICHER nb_iter" />
+        <item code="4#Borne theorique maximale : #0" algoitem="AFFICHER &quot;Borne theorique maximale : &quot;" />
+        <item code="3#borne_max#1#pasliste" algoitem="AFFICHER borne_max" />
+        <item code="4#Fin de la recherche.#1" algoitem="AFFICHER &quot;Fin de la recherche.&quot;" />
+    </item>
+    <item code="102#finalgo" algoitem="FIN_ALGORITHME" />
+</Algo>

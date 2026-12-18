@@ -1,54 +1,246 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <Algo>
-    <description texte="Analyse statistique d&apos;une serie de notes sur 20 (v1)" courant="AFFICHER &quot;Fin de l analyse.&quot;"/>
-    <extension extnom="inactif"/>
-    <fonction fctcode="" fctetat="inactif"/>
-    <F2 F2para="" F2etat="inactif" F2defaut="" F2lignes=""/>
-    <repere repetat="inactif" repcode="-10#10#-10#10#2#2"/>
-    <param epaisseurLigne="2" arrondiAuto="vrai" nbDecimales="8" totalAffichages="1000" epaisseurPoint="2" maxBoucle="500000"/>
-    <item code="200#declarationfonctions" algoitem="FONCTIONS_UTILISEES"/>
+    <description texte="Analyse statistique complete d'une promotion de notes sur 20 - TP CN3 GitHub" courant="AFFICHER &quot;Fin de l analyse.&quot;" />
+    <extension extnom="inactif" />
+    <fonction fctcode="" fctetat="inactif" />
+    <F2 F2para="" F2etat="inactif" F2defaut="" F2lignes="" />
+    <repere repetat="inactif" repcode="-10#10#-10#10#2#2" />
+    <param epaisseurLigne="2" arrondiAuto="vrai" nbDecimales="8" totalAffichages="1000" epaisseurPoint="2" maxBoucle="500000" />
+    <item code="200#declarationfonctions" algoitem="FONCTIONS_UTILISEES" />
     <item code="100#declarationsvariables" algoitem="VARIABLES">
-        <item code="1#NOMBRE#n" algoitem="n EST_DU_TYPE NOMBRE"/>
-        <item code="1#NOMBRE#i" algoitem="i EST_DU_TYPE NOMBRE"/>
-        <item code="1#NOMBRE#note_saisie" algoitem="note_saisie EST_DU_TYPE NOMBRE"/>
-        <item code="1#LISTE#notes" algoitem="notes EST_DU_TYPE LISTE"/>
+        <item code="1#NOMBRE#n" algoitem="n EST_DU_TYPE NOMBRE" />
+        <item code="1#NOMBRE#i" algoitem="i EST_DU_TYPE NOMBRE" />
+        <item code="1#NOMBRE#note_saisie" algoitem="note_saisie EST_DU_TYPE NOMBRE" />
+        <item code="1#LISTE#notes" algoitem="notes EST_DU_TYPE LISTE" />
+        <item code="1#NOMBRE#somme" algoitem="somme EST_DU_TYPE NOMBRE" />
+        <item code="1#NOMBRE#moyenne" algoitem="moyenne EST_DU_TYPE NOMBRE" />
+        <item code="1#NOMBRE#moy_aff" algoitem="moy_aff EST_DU_TYPE NOMBRE" />
+        <item code="1#NOMBRE#note_min" algoitem="note_min EST_DU_TYPE NOMBRE" />
+        <item code="1#NOMBRE#note_max" algoitem="note_max EST_DU_TYPE NOMBRE" />
+        <item code="1#NOMBRE#etendue" algoitem="etendue EST_DU_TYPE NOMBRE" />
+        <item code="1#NOMBRE#etendue_aff" algoitem="etendue_aff EST_DU_TYPE NOMBRE" />
+        <item code="1#NOMBRE#somme_ecarts" algoitem="somme_ecarts EST_DU_TYPE NOMBRE" />
+        <item code="1#NOMBRE#variance" algoitem="variance EST_DU_TYPE NOMBRE" />
+        <item code="1#NOMBRE#ecart_type" algoitem="ecart_type EST_DU_TYPE NOMBRE" />
+        <item code="1#NOMBRE#var_aff" algoitem="var_aff EST_DU_TYPE NOMBRE" />
+        <item code="1#NOMBRE#et_aff" algoitem="et_aff EST_DU_TYPE NOMBRE" />
+        <item code="1#NOMBRE#nb_reussites" algoitem="nb_reussites EST_DU_TYPE NOMBRE" />
+        <item code="1#NOMBRE#taux_reussite" algoitem="taux_reussite EST_DU_TYPE NOMBRE" />
+        <item code="1#NOMBRE#taux_aff" algoitem="taux_aff EST_DU_TYPE NOMBRE" />
+        <item code="1#NOMBRE#c_ajourne" algoitem="c_ajourne EST_DU_TYPE NOMBRE" />
+        <item code="1#NOMBRE#c_passable" algoitem="c_passable EST_DU_TYPE NOMBRE" />
+        <item code="1#NOMBRE#c_ab" algoitem="c_ab EST_DU_TYPE NOMBRE" />
+        <item code="1#NOMBRE#c_bien" algoitem="c_bien EST_DU_TYPE NOMBRE" />
+        <item code="1#NOMBRE#c_tb" algoitem="c_tb EST_DU_TYPE NOMBRE" />
+        <item code="1#NOMBRE#j" algoitem="j EST_DU_TYPE NOMBRE" />
+        <item code="1#NOMBRE#indice_min" algoitem="indice_min EST_DU_TYPE NOMBRE" />
+        <item code="1#NOMBRE#tmp" algoitem="tmp EST_DU_TYPE NOMBRE" />
+        <item code="1#NOMBRE#mediane" algoitem="mediane EST_DU_TYPE NOMBRE" />
+        <item code="1#NOMBRE#med_aff" algoitem="med_aff EST_DU_TYPE NOMBRE" />
     </item>
     <item code="101#debutalgo" algoitem="DEBUT_ALGORITHME">
-        <item code="19#Saisie controlee du nombre de notes" algoitem="//Saisie controlee du nombre de notes"/>
-        <item code="4#=== ANALYSE STATISTIQUE DE NOTES ===#1" algoitem="AFFICHER &quot;=== ANALYSE STATISTIQUE DE NOTES ===&quot;"/>
-        <item code="4#Combien de notes souhaitez-vous saisir (1 a 100) ?#1" algoitem="AFFICHER &quot;Combien de notes souhaitez-vous saisir (1 a 100) ?&quot;"/>
-        <item code="2#n#pasliste" algoitem="LIRE n"/>
-        <item code="15#n&lt;1 OU n&gt;100 OU n!=floor(n)#debuttantque" algoitem="TANT_QUE (n&lt;1 OU n&gt;100 OU n!=floor(n)) FAIRE">
-            <item code="16#debuttantque" algoitem="DEBUT_TANT_QUE"/>
-            <item code="4#Erreur : veuillez entrer un entier compris entre 1 et 100.#1" algoitem="AFFICHER &quot;Erreur : veuillez entrer un entier compris entre 1 et 100.&quot;"/>
-            <item code="2#n#pasliste" algoitem="LIRE n"/>
-            <item code="17#fintantque" algoitem="FIN_TANT_QUE"/>
+        <item code="19#Projet : algobox-analyse-notes - Mathis Arilant (2A)" algoitem="//Projet : algobox-analyse-notes - Mathis Arilant (2A)" />
+        <item code="19#Etape 1 : saisie controlee du nombre de notes et des valeurs [0;20]" algoitem="//Etape 1 : saisie controlee du nombre de notes et des valeurs [0;20]" />
+        <item code="4#=== ANALYSE STATISTIQUE DE NOTES ===#1" algoitem="AFFICHER &quot;=== ANALYSE STATISTIQUE DE NOTES ===&quot;" />
+        <item code="4#Combien de notes souhaitez-vous saisir (1 a 100) ?#1" algoitem="AFFICHER &quot;Combien de notes souhaitez-vous saisir (1 a 100) ?&quot;" />
+        <item code="2#n#pasliste" algoitem="LIRE n" />
+        <item code="15#n&lt;1 OU n&gt;100 OU n!=floor(n)" algoitem="TANT_QUE (n&lt;1 OU n&gt;100 OU n!=floor(n)) FAIRE">
+            <item code="16#debuttantque" algoitem="DEBUT_TANT_QUE" />
+            <item code="4#Erreur : veuillez entrer un entier compris entre 1 et 100.#1" algoitem="AFFICHER &quot;Erreur : veuillez entrer un entier compris entre 1 et 100.&quot;" />
+            <item code="2#n#pasliste" algoitem="LIRE n" />
+            <item code="17#fintantque" algoitem="FIN_TANT_QUE" />
         </item>
         <item code="12#i#1#n" algoitem="POUR i ALLANT_DE 1 A n">
-            <item code="13#debutpour" algoitem="DEBUT_POUR"/>
-            <item code="4#Note numero #0" algoitem="AFFICHER &quot;Note numero &quot;"/>
-            <item code="3#i#0#pasliste" algoitem="AFFICHER i"/>
-            <item code="4# (entre 0 et 20) :#1" algoitem="AFFICHER &quot; (entre 0 et 20) :&quot;"/>
-            <item code="2#note_saisie#pasliste" algoitem="LIRE note_saisie"/>
-            <item code="15#note_saisie&lt;0 OU note_saisie&gt;20#debuttantque" algoitem="TANT_QUE (note_saisie&lt;0 OU note_saisie&gt;20) FAIRE">
-                <item code="16#debuttantque" algoitem="DEBUT_TANT_QUE"/>
-                <item code="4#Erreur : la note doit etre comprise entre 0 et 20.#1" algoitem="AFFICHER &quot;Erreur : la note doit etre comprise entre 0 et 20.&quot;"/>
-                <item code="2#note_saisie#pasliste" algoitem="LIRE note_saisie"/>
-                <item code="17#fintantque" algoitem="FIN_TANT_QUE"/>
+            <item code="13#debutpour" algoitem="DEBUT_POUR" />
+            <item code="4#Note numero #0" algoitem="AFFICHER &quot;Note numero &quot;" />
+            <item code="3#i#0#pasliste" algoitem="AFFICHER i" />
+            <item code="4# (entre 0 et 20) :#1" algoitem="AFFICHER &quot; (entre 0 et 20) :&quot;" />
+            <item code="2#note_saisie#pasliste" algoitem="LIRE note_saisie" />
+            <item code="15#note_saisie&lt;0 OU note_saisie&gt;20" algoitem="TANT_QUE (note_saisie&lt;0 OU note_saisie&gt;20) FAIRE">
+                <item code="16#debuttantque" algoitem="DEBUT_TANT_QUE" />
+                <item code="4#Erreur : la note doit etre comprise entre 0 et 20.#1" algoitem="AFFICHER &quot;Erreur : la note doit etre comprise entre 0 et 20.&quot;" />
+                <item code="2#note_saisie#pasliste" algoitem="LIRE note_saisie" />
+                <item code="17#fintantque" algoitem="FIN_TANT_QUE" />
             </item>
-            <item code="5#notes#note_saisie#i" algoitem="notes[i] PREND_LA_VALEUR note_saisie"/>
-            <item code="14#finpour" algoitem="FIN_POUR"/>
+            <item code="5#notes#note_saisie#i" algoitem="notes[i] PREND_LA_VALEUR note_saisie" />
+            <item code="14#finpour" algoitem="FIN_POUR" />
         </item>
-        <item code="4# #1" algoitem="AFFICHER &quot; &quot;"/>
-        <item code="4#Notes saisies :#1" algoitem="AFFICHER &quot;Notes saisies :&quot;"/>
+        <item code="4# #1" algoitem="AFFICHER &quot; &quot;" />
+        <item code="4#Notes saisies :#1" algoitem="AFFICHER &quot;Notes saisies :&quot;" />
         <item code="12#i#1#n" algoitem="POUR i ALLANT_DE 1 A n">
-            <item code="13#debutpour" algoitem="DEBUT_POUR"/>
-            <item code="3#notes#0#i" algoitem="AFFICHER notes[i]"/>
-            <item code="4# #0" algoitem="AFFICHER &quot; &quot;"/>
-            <item code="14#finpour" algoitem="FIN_POUR"/>
+            <item code="13#debutpour" algoitem="DEBUT_POUR" />
+            <item code="3#notes#0#i" algoitem="AFFICHER notes[i]" />
+            <item code="4# #0" algoitem="AFFICHER &quot; &quot;" />
+            <item code="14#finpour" algoitem="FIN_POUR" />
         </item>
-        <item code="4# #1" algoitem="AFFICHER &quot; &quot;"/>
-        <item code="4#Fin de l analyse.#1" algoitem="AFFICHER &quot;Fin de l analyse.&quot;"/>
+        <item code="4# #1" algoitem="AFFICHER &quot; &quot;" />
+        <item code="19#Etape 2 : moyenne, minimum, maximum et etendue en O(n)" algoitem="//Etape 2 : moyenne, minimum, maximum et etendue en O(n)" />
+        <item code="5#somme#0#pasliste" algoitem="somme PREND_LA_VALEUR 0" />
+        <item code="5#note_min#notes[1]#pasliste" algoitem="note_min PREND_LA_VALEUR notes[1]" />
+        <item code="5#note_max#notes[1]#pasliste" algoitem="note_max PREND_LA_VALEUR notes[1]" />
+        <item code="12#i#1#n" algoitem="POUR i ALLANT_DE 1 A n">
+            <item code="13#debutpour" algoitem="DEBUT_POUR" />
+            <item code="5#somme#somme+notes[i]#pasliste" algoitem="somme PREND_LA_VALEUR somme+notes[i]" />
+            <item code="6#notes[i]&lt;note_min" algoitem="SI (notes[i]&lt;note_min) ALORS">
+                <item code="7#debutsi" algoitem="DEBUT_SI" />
+                <item code="5#note_min#notes[i]#pasliste" algoitem="note_min PREND_LA_VALEUR notes[i]" />
+                <item code="8#finsi" algoitem="FIN_SI" />
+            </item>
+            <item code="6#notes[i]&gt;note_max" algoitem="SI (notes[i]&gt;note_max) ALORS">
+                <item code="7#debutsi" algoitem="DEBUT_SI" />
+                <item code="5#note_max#notes[i]#pasliste" algoitem="note_max PREND_LA_VALEUR notes[i]" />
+                <item code="8#finsi" algoitem="FIN_SI" />
+            </item>
+            <item code="14#finpour" algoitem="FIN_POUR" />
+        </item>
+        <item code="5#moyenne#somme/n#pasliste" algoitem="moyenne PREND_LA_VALEUR somme/n" />
+        <item code="5#moy_aff#floor(moyenne*100+0.5)/100#pasliste" algoitem="moy_aff PREND_LA_VALEUR floor(moyenne*100+0.5)/100" />
+        <item code="5#etendue#note_max-note_min#pasliste" algoitem="etendue PREND_LA_VALEUR note_max-note_min" />
+        <item code="5#etendue_aff#floor(etendue*100+0.5)/100#pasliste" algoitem="etendue_aff PREND_LA_VALEUR floor(etendue*100+0.5)/100" />
+        <item code="4# #1" algoitem="AFFICHER &quot; &quot;" />
+        <item code="4#--- INDICATEURS DE BASE ---#1" algoitem="AFFICHER &quot;--- INDICATEURS DE BASE ---&quot;" />
+        <item code="4#Moyenne : #0" algoitem="AFFICHER &quot;Moyenne : &quot;" />
+        <item code="3#moy_aff#0#pasliste" algoitem="AFFICHER moy_aff" />
+        <item code="4# / 20#1" algoitem="AFFICHER &quot; / 20&quot;" />
+        <item code="4#Minimum : #0" algoitem="AFFICHER &quot;Minimum : &quot;" />
+        <item code="3#note_min#1#pasliste" algoitem="AFFICHER note_min" />
+        <item code="4#Maximum : #0" algoitem="AFFICHER &quot;Maximum : &quot;" />
+        <item code="3#note_max#1#pasliste" algoitem="AFFICHER note_max" />
+        <item code="4#Etendue : #0" algoitem="AFFICHER &quot;Etendue : &quot;" />
+        <item code="3#etendue_aff#1#pasliste" algoitem="AFFICHER etendue_aff" />
+        <item code="19#Etape 3 : dispersion (variance, ecart-type) et repartition par mentions" algoitem="//Etape 3 : dispersion (variance, ecart-type) et repartition par mentions" />
+        <item code="5#somme_ecarts#0#pasliste" algoitem="somme_ecarts PREND_LA_VALEUR 0" />
+        <item code="5#nb_reussites#0#pasliste" algoitem="nb_reussites PREND_LA_VALEUR 0" />
+        <item code="5#c_ajourne#0#pasliste" algoitem="c_ajourne PREND_LA_VALEUR 0" />
+        <item code="5#c_passable#0#pasliste" algoitem="c_passable PREND_LA_VALEUR 0" />
+        <item code="5#c_ab#0#pasliste" algoitem="c_ab PREND_LA_VALEUR 0" />
+        <item code="5#c_bien#0#pasliste" algoitem="c_bien PREND_LA_VALEUR 0" />
+        <item code="5#c_tb#0#pasliste" algoitem="c_tb PREND_LA_VALEUR 0" />
+        <item code="12#i#1#n" algoitem="POUR i ALLANT_DE 1 A n">
+            <item code="13#debutpour" algoitem="DEBUT_POUR" />
+            <item code="5#somme_ecarts#somme_ecarts+(notes[i]-moyenne)*(notes[i]-moyenne)#pasliste" algoitem="somme_ecarts PREND_LA_VALEUR somme_ecarts+(notes[i]-moyenne)*(notes[i]-moyenne)" />
+            <item code="6#notes[i]&gt;=10" algoitem="SI (notes[i]&gt;=10) ALORS">
+                <item code="7#debutsi" algoitem="DEBUT_SI" />
+                <item code="5#nb_reussites#nb_reussites+1#pasliste" algoitem="nb_reussites PREND_LA_VALEUR nb_reussites+1" />
+                <item code="8#finsi" algoitem="FIN_SI" />
+            </item>
+            <item code="6#notes[i]&lt;10" algoitem="SI (notes[i]&lt;10) ALORS">
+                <item code="7#debutsi" algoitem="DEBUT_SI" />
+                <item code="5#c_ajourne#c_ajourne+1#pasliste" algoitem="c_ajourne PREND_LA_VALEUR c_ajourne+1" />
+                <item code="8#finsi" algoitem="FIN_SI" />
+                <item code="9#sinon" algoitem="SINON">
+                    <item code="10#debutsinon" algoitem="DEBUT_SINON" />
+                    <item code="6#notes[i]&lt;12" algoitem="SI (notes[i]&lt;12) ALORS">
+                        <item code="7#debutsi" algoitem="DEBUT_SI" />
+                        <item code="5#c_passable#c_passable+1#pasliste" algoitem="c_passable PREND_LA_VALEUR c_passable+1" />
+                        <item code="8#finsi" algoitem="FIN_SI" />
+                        <item code="9#sinon" algoitem="SINON">
+                            <item code="10#debutsinon" algoitem="DEBUT_SINON" />
+                            <item code="6#notes[i]&lt;14" algoitem="SI (notes[i]&lt;14) ALORS">
+                                <item code="7#debutsi" algoitem="DEBUT_SI" />
+                                <item code="5#c_ab#c_ab+1#pasliste" algoitem="c_ab PREND_LA_VALEUR c_ab+1" />
+                                <item code="8#finsi" algoitem="FIN_SI" />
+                                <item code="9#sinon" algoitem="SINON">
+                                    <item code="10#debutsinon" algoitem="DEBUT_SINON" />
+                                    <item code="6#notes[i]&lt;16" algoitem="SI (notes[i]&lt;16) ALORS">
+                                        <item code="7#debutsi" algoitem="DEBUT_SI" />
+                                        <item code="5#c_bien#c_bien+1#pasliste" algoitem="c_bien PREND_LA_VALEUR c_bien+1" />
+                                        <item code="8#finsi" algoitem="FIN_SI" />
+                                        <item code="9#sinon" algoitem="SINON">
+                                            <item code="10#debutsinon" algoitem="DEBUT_SINON" />
+                                            <item code="5#c_tb#c_tb+1#pasliste" algoitem="c_tb PREND_LA_VALEUR c_tb+1" />
+                                            <item code="11#finsinon" algoitem="FIN_SINON" />
+                                        </item>
+                                    </item>
+                                    <item code="11#finsinon" algoitem="FIN_SINON" />
+                                </item>
+                            </item>
+                            <item code="11#finsinon" algoitem="FIN_SINON" />
+                        </item>
+                    </item>
+                    <item code="11#finsinon" algoitem="FIN_SINON" />
+                </item>
+            </item>
+            <item code="14#finpour" algoitem="FIN_POUR" />
+        </item>
+        <item code="5#variance#somme_ecarts/n#pasliste" algoitem="variance PREND_LA_VALEUR somme_ecarts/n" />
+        <item code="5#ecart_type#sqrt(variance)#pasliste" algoitem="ecart_type PREND_LA_VALEUR sqrt(variance)" />
+        <item code="5#var_aff#floor(variance*100+0.5)/100#pasliste" algoitem="var_aff PREND_LA_VALEUR floor(variance*100+0.5)/100" />
+        <item code="5#et_aff#floor(ecart_type*100+0.5)/100#pasliste" algoitem="et_aff PREND_LA_VALEUR floor(ecart_type*100+0.5)/100" />
+        <item code="5#taux_reussite#(nb_reussites/n)*100#pasliste" algoitem="taux_reussite PREND_LA_VALEUR (nb_reussites/n)*100" />
+        <item code="5#taux_aff#floor(taux_reussite*100+0.5)/100#pasliste" algoitem="taux_aff PREND_LA_VALEUR floor(taux_reussite*100+0.5)/100" />
+        <item code="4# #1" algoitem="AFFICHER &quot; &quot;" />
+        <item code="4#--- DISPERSION ET REUSSITE ---#1" algoitem="AFFICHER &quot;--- DISPERSION ET REUSSITE ---&quot;" />
+        <item code="4#Variance : #0" algoitem="AFFICHER &quot;Variance : &quot;" />
+        <item code="3#var_aff#1#pasliste" algoitem="AFFICHER var_aff" />
+        <item code="4#Ecart-type : #0" algoitem="AFFICHER &quot;Ecart-type : &quot;" />
+        <item code="3#et_aff#1#pasliste" algoitem="AFFICHER et_aff" />
+        <item code="4#Admis (&gt;= 10) : #0" algoitem="AFFICHER &quot;Admis (&gt;= 10) : &quot;" />
+        <item code="3#nb_reussites#0#pasliste" algoitem="AFFICHER nb_reussites" />
+        <item code="4# sur #0" algoitem="AFFICHER &quot; sur &quot;" />
+        <item code="3#n#0#pasliste" algoitem="AFFICHER n" />
+        <item code="4# (#0" algoitem="AFFICHER &quot; (&quot;" />
+        <item code="3#taux_aff#0#pasliste" algoitem="AFFICHER taux_aff" />
+        <item code="4# pourcent)#1" algoitem="AFFICHER &quot; pourcent)&quot;" />
+        <item code="4# #1" algoitem="AFFICHER &quot; &quot;" />
+        <item code="4#--- REPARTITION PAR MENTIONS ---#1" algoitem="AFFICHER &quot;--- REPARTITION PAR MENTIONS ---&quot;" />
+        <item code="4#Ajourne (&lt; 10) : #0" algoitem="AFFICHER &quot;Ajourne (&lt; 10) : &quot;" />
+        <item code="3#c_ajourne#1#pasliste" algoitem="AFFICHER c_ajourne" />
+        <item code="4#Passable [10 ; 12[ : #0" algoitem="AFFICHER &quot;Passable [10 ; 12[ : &quot;" />
+        <item code="3#c_passable#1#pasliste" algoitem="AFFICHER c_passable" />
+        <item code="4#Assez bien [12 ; 14[ : #0" algoitem="AFFICHER &quot;Assez bien [12 ; 14[ : &quot;" />
+        <item code="3#c_ab#1#pasliste" algoitem="AFFICHER c_ab" />
+        <item code="4#Bien [14 ; 16[ : #0" algoitem="AFFICHER &quot;Bien [14 ; 16[ : &quot;" />
+        <item code="3#c_bien#1#pasliste" algoitem="AFFICHER c_bien" />
+        <item code="4#Tres bien (&gt;= 16) : #0" algoitem="AFFICHER &quot;Tres bien (&gt;= 16) : &quot;" />
+        <item code="3#c_tb#1#pasliste" algoitem="AFFICHER c_tb" />
+        <item code="19#Etape 4 : tri par selection croissant en O(n^2) pour calculer la mediane" algoitem="//Etape 4 : tri par selection croissant en O(n^2) pour calculer la mediane" />
+        <item code="12#i#1#n-1" algoitem="POUR i ALLANT_DE 1 A n-1">
+            <item code="13#debutpour" algoitem="DEBUT_POUR" />
+            <item code="5#indice_min#i#pasliste" algoitem="indice_min PREND_LA_VALEUR i" />
+            <item code="12#j#i+1#n" algoitem="POUR j ALLANT_DE i+1 A n">
+                <item code="13#debutpour" algoitem="DEBUT_POUR" />
+                <item code="6#notes[j]&lt;notes[indice_min]" algoitem="SI (notes[j]&lt;notes[indice_min]) ALORS">
+                    <item code="7#debutsi" algoitem="DEBUT_SI" />
+                    <item code="5#indice_min#j#pasliste" algoitem="indice_min PREND_LA_VALEUR j" />
+                    <item code="8#finsi" algoitem="FIN_SI" />
+                </item>
+                <item code="14#finpour" algoitem="FIN_POUR" />
+            </item>
+            <item code="6#indice_min!=i" algoitem="SI (indice_min!=i) ALORS">
+                <item code="7#debutsi" algoitem="DEBUT_SI" />
+                <item code="5#tmp#notes[i]#pasliste" algoitem="tmp PREND_LA_VALEUR notes[i]" />
+                <item code="5#notes#notes[indice_min]#i" algoitem="notes[i] PREND_LA_VALEUR notes[indice_min]" />
+                <item code="5#notes#tmp#indice_min" algoitem="notes[indice_min] PREND_LA_VALEUR tmp" />
+                <item code="8#finsi" algoitem="FIN_SI" />
+            </item>
+            <item code="14#finpour" algoitem="FIN_POUR" />
+        </item>
+        <item code="4# #1" algoitem="AFFICHER &quot; &quot;" />
+        <item code="4#--- CLASSEMENT ET MEDIANE ---#1" algoitem="AFFICHER &quot;--- CLASSEMENT ET MEDIANE ---&quot;" />
+        <item code="4#Notes triees (croissant) :#1" algoitem="AFFICHER &quot;Notes triees (croissant) :&quot;" />
+        <item code="12#i#1#n" algoitem="POUR i ALLANT_DE 1 A n">
+            <item code="13#debutpour" algoitem="DEBUT_POUR" />
+            <item code="3#notes#0#i" algoitem="AFFICHER notes[i]" />
+            <item code="4# #0" algoitem="AFFICHER &quot; &quot;" />
+            <item code="14#finpour" algoitem="FIN_POUR" />
+        </item>
+        <item code="4# #1" algoitem="AFFICHER &quot; &quot;" />
+        <item code="6#n%2==1" algoitem="SI (n%2==1) ALORS">
+            <item code="7#debutsi" algoitem="DEBUT_SI" />
+            <item code="5#mediane#notes[floor(n/2)+1]#pasliste" algoitem="mediane PREND_LA_VALEUR notes[floor(n/2)+1]" />
+            <item code="8#finsi" algoitem="FIN_SI" />
+            <item code="9#sinon" algoitem="SINON">
+                <item code="10#debutsinon" algoitem="DEBUT_SINON" />
+                <item code="5#mediane#(notes[n/2]+notes[n/2+1])/2#pasliste" algoitem="mediane PREND_LA_VALEUR (notes[n/2]+notes[n/2+1])/2" />
+                <item code="11#finsinon" algoitem="FIN_SINON" />
+            </item>
+        </item>
+        <item code="5#med_aff#floor(mediane*100+0.5)/100#pasliste" algoitem="med_aff PREND_LA_VALEUR floor(mediane*100+0.5)/100" />
+        <item code="4#Mediane : #0" algoitem="AFFICHER &quot;Mediane : &quot;" />
+        <item code="3#med_aff#0#pasliste" algoitem="AFFICHER med_aff" />
+        <item code="4# / 20#1" algoitem="AFFICHER &quot; / 20&quot;" />
+        <item code="4#Fin de l analyse.#1" algoitem="AFFICHER &quot;Fin de l analyse.&quot;" />
     </item>
-    <item code="102#finalgo" algoitem="FIN_ALGORITHME"/>
+    <item code="102#finalgo" algoitem="FIN_ALGORITHME" />
 </Algo>
