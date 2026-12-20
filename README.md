@@ -1,132 +1,153 @@
-algobox-analyse-notes
+# Analyse statistique de notes avec AlgoBox
 
-Analyseur statistique de notes universitaires et outil de recherche dichotomique développés avec AlgoBox et versionnés avec Git / GitHub dans le cadre du TP CN3.
+Projet réalisé dans le cadre du TP CN3.
 
-* Auteur : Mathis Arilant (dacoastaman)
-* Version figée : v1.0.1
-* Dépôt GitHub : https://github.com/dacoastaman/algobox-analyse-notes
+Auteur : Mathis Arilant  
+Compte GitHub : dacoastaman  
+Version du projet : v1.0.1
 
+Dépôt GitHub : https://github.com/dacoastaman/algobox-analyse-notes
 
+Version à télécharger : https://github.com/dacoastaman/algobox-analyse-notes/releases/tag/v1.0.1
 
-1. Contexte et objectifs
+## 1. Présentation du projet
 
-Ce projet met en pratique un workflow complet de gestion de versions (Git/GitHub) appliqué à un problème algorithmique : l'analyse statistique d'une promotion de notes sur 20 et la recherche efficace d'une note après tri.
+Ce projet consiste à réaliser deux programmes avec AlgoBox pour travailler sur une liste de notes comprises entre 0 et 20.
 
-Objectifs :
+Le premier programme permet de calculer plusieurs indicateurs statistiques, comme la moyenne, la médiane ou encore l'écart-type.
 
-* Concevoir des algorithmes lisibles, commentés et robustes (validation systématique des entrées utilisateur).
-* Implémenter manuellement les structures de calcul et de tri (sans boîtes noires) afin de maîtriser leur complexité temporelle.
-* Suivre l'évolution du projet à travers au moins 5 commits significatifs, une documentation claire et une release figée v1.0.1.
-2. Fonctionnalités réalisées
+Le deuxième programme permet de rechercher une note dans une liste après l'avoir triée.
 
-src/analyse\_notes.algo (programme principal)
+Le projet a été suivi avec Git et GitHub afin de conserver les différentes modifications effectuées au cours du développement.
 
-1. Saisie contrôlée du nombre d'étudiants n (entier dans \[1 ; 100]) et de chaque note dans \[0 ; 20] via boucles TANT\_QUE.
-2. Indicateurs de base : moyenne arithmétique, minimum, maximum et étendue.
-3. Indicateurs de dispersion et de réussite : variance, écart-type, nombre et pourcentage d'admis .
-4. Répartition par mentions : Ajourné, Passable, Assez bien, Bien, Très bien.
-5. Tri par sélection en ordre croissant, affichage du classement et calcul exact de la médiane (cas n pair et n impair).
+## 2. Fonctionnalités
 
-src/recherche\_note.algo (module complémentaire)
+### Programme analyse_notes.algo
 
-1. Saisie contrôlée des n notes et tri par sélection préalable.
-2. Recherche dichotomique d'une note cible : affiche la position (indicée de 1 à n) ou son absence.
-3. Compteur d'itérations comparé à la borne théorique maximale
+Ce programme permet de :
 
+- Saisir entre 1 et 100 notes.
+- Vérifier que chaque note est comprise entre 0 et 20.
+- Calculer la moyenne, le minimum, le maximum et l'étendue.
+- Calculer la variance et l'écart-type.
+- Déterminer le nombre et le pourcentage d'étudiants ayant obtenu au moins 10.
+- Répartir les notes selon les différentes mentions.
+- Trier les notes dans l'ordre croissant.
+- Calculer la médiane.
 
+### Programme recherche_note.algo
 
-1. Arborescence du dépôt
+Ce deuxième programme permet de :
 
-text
-algobox-analyse-notes/
-README.md
-src/
-analyse\_notes.algo     ; Analyse statistique complète, tri et médiane
-recherche\_note.algo    ; Tri par sélection et recherche dichotomique
+- Saisir une liste de notes.
+- Trier les notes dans l'ordre croissant.
+- Rechercher une note grâce à la recherche dichotomique.
+- Afficher la position de la note si elle est présente.
+- Indiquer le nombre d'itérations nécessaires à la recherche.
 
-4. Technologies utilisées
-* AlgoBox : rédaction, test et exécution des algorithmes (.algo, format XML UTF-8).
-* Git (CLI sous PowerShell / Windows) : gestion des versions, historique des commits et tags annotés.
-* GitHub : hébergement distant du dépôt, suivi de l'historique et publication de la release v1.0.1.
+## 3. Organisation des fichiers
 
+Le dépôt contient les éléments suivants :
 
+- README.md : présentation du projet et instructions d'utilisation.
+- src/analyse_notes.algo : programme d'analyse statistique.
+- src/recherche_note.algo : programme de recherche dichotomique.
+- docs/methodes.md : explications des méthodes utilisées.
+- tests/validation.md : résultats des tests.
+- captures/ : captures d'écran des programmes exécutés.
 
-5. Comment ouvrir et exécuter les programmes
+## 4. Outils utilisés
 
-Prérequis
+AlgoBox a été utilisé pour écrire et tester les deux programmes.
 
-* Installer AlgoBox (Windows, macOS ou Linux) depuis le site officiel : https://www.xm1math.net/algobox/
+Git permet d'enregistrer les modifications apportées aux fichiers et de consulter leur historique.
 
-Étapes d'exécution
+GitHub permet de conserver le projet en ligne et de retrouver ses différentes versions.
 
-1. Cloner le dépôt (ou télécharger l'archive de la release v1.0.1) :
-bash
+PowerShell a été utilisé pour exécuter les commandes Git sous Windows.
+
+## 5. Installation et exécution
+
+Pour utiliser les programmes, il faut d'abord installer AlgoBox.
+
+Site officiel : https://www.xm1math.net/algobox/
+
+Il faut ensuite télécharger le projet depuis GitHub ou le récupérer avec la commande suivante :
+
 git clone https://github.com/dacoastaman/algobox-analyse-notes.git
-2. Lancer AlgoBox.
-3. Cliquer sur Fichier → Ouvrir, puis sélectionner :
 
-   * src/analyse\_notes.algo pour l'analyse statistique complète, ou
-   * src/recherche\_note.algo pour la recherche dichotomique.
-4. Cliquer sur Tester l'algorithme (menu en bas à droite ou bouton dédié).
-5. Dans la nouvelle fenêtre de test, cliquer sur Lancer l'algorithme.
-6. Saisir les valeurs demandées (utiliser le point . pour les décimales, ex. 14.5) puis lire les résultats affichés dans la console.
-Astuce : AlgoBox peut également exécuter l'algorithme en mode *Pas à pas* pour observer l'évolution des variables (i, j, gauche, droite, milieu, etc.).
+Une fois le projet téléchargé :
 
+1. Ouvrir AlgoBox.
+2. Cliquer sur Fichier, puis Ouvrir.
+3. Sélectionner le fichier analyse_notes.algo ou recherche_note.algo dans le dossier src.
+4. Cliquer sur Tester l'algorithme.
+5. Cliquer sur Lancer l'algorithme.
+6. Saisir les valeurs demandées et consulter les résultats.
 
+Pour les notes décimales, il faut utiliser un point, par exemple 14.5.
 
-1. Jeux d'essai de référence
+## 6. Tests réalisés
 
-Test 1 : src/analyse\_notes.algo (n = 8, pair)
-Entrées : 14.5, 8, 12, 16.5, 9.5, 11, 18, 10.5
+### Test du programme d'analyse statistique
 
-Indicateur  Valeur attendue
-Moyenne  12.5 / 20
-Minimum / Maximum / Étendue  8 / 18 / 10
-Variance / Écart-type  10.75 / 3.28
-Admis (>10)  6 sur 8 (75 %)
-Mentions (Aj / P / AB / B / TB)  2 / 2 / 1 / 1 / 2
-Notes triées  8  9.5  10.5  11  12  14.5  16.5  18
-Médiane  11.5 / 20
+Cinq notes ont été utilisées pour vérifier les calculs :
 
-Test 2 : src/recherche\_note.algo (n = 8, même liste)
+10, 12, 14, 16, 18
 
-* Recherche de 16.5 : trouvée à la position 7 en 3 itérations (borne théorique max : 4).
-* Recherche de 13 : absente de la liste détectée en 3 itérations (borne théorique max : 4).
+Résultats obtenus :
 
+- Moyenne : 14/20
+- Minimum : 10/20
+- Maximum : 18/20
+- Étendue : 8
+- Médiane : 14/20
+- Écart-type : environ 2,83
+- Taux de réussite : 100 %
 
+L'algorithme a correctement calculé les résultats et s'est terminé sans erreur lors du test.
 
-7. Historique des versions (commits clés)
-8. feat : structure initiale du projet et saisie controlee des notes
-9. feat : calcul de la moyenne, du minimum, du maximum et de l'etendue
-10. feat : ajout variance, écart-type, taux de réussite et mentions
-11. feat : tri par selection et calcul de la médiane
-12. feat : ajout de la recherche dichotomique dans src/recherche\_note.algo
-13. docs : finalisation du README et commentaires complets du code
+### Test du programme de recherche dichotomique
 
-Documentation complémentaire
+Huit notes ont été utilisées :
 
-Les explications mathématiques et algorithmiques
-sont disponibles dans docs/methodes.md.
+14.5, 8, 12, 16.5, 9.5, 11, 18, 10.5
 
-Validation
+Après le tri, la liste obtenue est :
 
-Les tests de reference sont documentes
-dans tests/validation.md.
+8, 9.5, 10.5, 11, 12, 14.5, 16.5, 18
 
-Les captures des executions réussies sont disponibles
-dans le dossier captures/ :
+La recherche de la note 16.5 a donné les résultats suivants :
 
-* analyse\_notes.png
-* recherche\_note.png
+- Note trouvée à la position 7.
+- Nombre d'itérations : 3.
+- Nombre maximal théorique d'itérations affiché : 4.
 
-Organisation du projet
+Le programme a correctement retrouvé la note recherchée.
 
-* src/ : programmes AlgoBox
-* docs/ : explications des algorithmes
-* tests/ : jeux d'essai et validation
-* captures/ : preuves d'éxecution
+Les captures des deux exécutions sont disponibles dans le dossier captures.
 
-Version
+## 7. Suivi du projet avec GitHub
 
-Version de remise prévue : v1.0.1.
+Le développement du projet a été enregistré à travers plusieurs commits.
 
+Les principales étapes ont été :
+
+1. Création de la structure du projet et saisie des notes.
+2. Ajout des calculs statistiques et de la recherche dichotomique.
+3. Réalisation des tests et ajout des captures d'écran.
+4. Rédaction des explications sur les méthodes utilisées.
+5. Finalisation de la documentation et du README.
+6. Amélioration de la présentation des documents.
+
+L'historique complet est disponible sur GitHub :
+
+https://github.com/dacoastaman/algobox-analyse-notes/commits/main
+
+## 8. Conclusion
+
+Ce projet m'a permis de mettre en pratique plusieurs notions d'algorithmique avec AlgoBox, notamment les boucles, les conditions, les listes, le tri et la recherche dichotomique.
+
+J'ai également appris à utiliser Git et GitHub pour enregistrer les différentes étapes de développement et conserver une version du projet accessible en ligne.
+
+Les deux programmes ont été testés avec plusieurs notes et les résultats obtenus correspondent aux calculs attendus.
