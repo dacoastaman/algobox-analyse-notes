@@ -1,4 +1,4 @@
-﻿# Validation des programmes AlgoBox
+# Validation des programmes AlgoBox
 
 ## Analyse statistique
 
@@ -31,3 +31,4 @@ Les deux programmes ont ete executes dans AlgoBox
 le 20 decembre 2026.
 
 Captures disponibles dans le dossier captures/.
+

@@ -1,4 +1,4 @@
-﻿# Methodes algorithmiques
+# Methodes algorithmiques
 
 ## 1. Analyse statistique
 
@@ -55,3 +55,4 @@ Le tri prealable reste en O(n^2).
 - Le nombre de notes est limite a 100.
 - Les donnees sont saisies manuellement.
 - Les resultats sont affiches dans AlgoBox.
+
