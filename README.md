@@ -106,3 +106,30 @@ Entrées : `14.5`, `8`, `12`, `16.5`, `9.5`, `11`, `18`, `10.5`
 4. `feat: tri par selection et calcul de la mediane`
 5. `feat: ajout de la recherche dichotomique dans src/recherche_note.algo`
 6. `docs: finalisation du README et commentaires complets du code`
+
+## Documentation complementaire
+
+Les explications mathematiques et algorithmiques
+sont disponibles dans docs/methodes.md.
+
+## Validation
+
+Les tests de reference sont documentes
+dans tests/validation.md.
+
+Les captures des executions reussies sont disponibles
+dans le dossier captures/ :
+
+- analyse_notes.png
+- recherche_note.png
+
+## Organisation du projet
+
+- src/ : programmes AlgoBox
+- docs/ : explications des algorithmes
+- tests/ : jeux d'essai et validation
+- captures/ : preuves d'execution
+
+## Version
+
+Version de remise prevue : v1.0.0.
